@@ -1,0 +1,35 @@
+@startuml
+title Устройства раздачи пищи Code Diagram
+
+top to bottom direction
+
+class FoodDevice {
+  +Integer FoodDeviceId
+  +String SerialNumber
+  +Integer DeviceTypeId
+  +Date SetupDate
+  +Date LastServiceDate
+  +Float FoodLeftAmount
+  +void GetDeviceStatus()
+  +void AddDevice()
+}
+
+class DeviceType {
+  +Integer DeviceTypeId
+  +String ModelName
+  +integer VendorId
+  +List<FoodDevice> FoodDevices
+  +void AddDeviceType()
+}
+
+class Vendor {
+  +integer VendorId
+  +String Name
+  +List<DeviceType> DeviceTypes
+  +void AddVendor()
+}
+
+DeviceType "1" -- "0..*" FoodDevice : has
+Vendor "1" -- "0..*" DeviceType : includes
+
+@enduml

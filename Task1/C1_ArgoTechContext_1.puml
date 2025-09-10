@@ -1,0 +1,22 @@
+@startuml Архитектура_АгроТех_Системы_v4
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+' === Участники ===
+Person(оператор, "Оператор", "Мониторинг и управление фермой")
+
+System_Boundary(платформа, "АгроПром Х - Цифровая платформа") {
+    Container(kafka, "Брокер сообщений", "Apache Kafka", "Шина данных")
+    Container(данные, "Хранилища данных", "ClickHouse, MiniO", "Обеспечивают хранение данных")
+}
+
+System(CentralServer, "Центральный сервер", "Управлеие животноводством")
+System(EdgeFarm, "edge устройство", "Мониторинг и обеспечение автоматического обслуживания домашнего скота")
+
+' === Взаимосвязи ===
+Rel(CentralServer, платформа, "Использует")
+Rel(EdgeFarm, CentralServer, "Использует")
+Rel(оператор, EdgeFarm, "Использует")
+Rel(kafka, данные, "данные")
+
+@enduml

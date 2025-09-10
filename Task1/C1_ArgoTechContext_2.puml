@@ -1,0 +1,15 @@
+@startuml Архитектура_АгроТех_Системы_v4
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+' === Участники ===
+Person(оператор, "Оператор", "Мониторинг и управление фермой")
+
+System(CentralServer, "Центральный сервер", "Управлеие животноводством")
+System(EdgeFarm, "edge устройство", "Мониторинг и обеспечение автоматического обслуживания домашнего скота")
+
+' === Взаимосвязи ===
+Rel(EdgeFarm, CentralServer, "Использует")
+Rel(оператор, EdgeFarm, "Использует")
+
+@enduml
