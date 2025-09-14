@@ -10,13 +10,22 @@ System_Boundary(платформа, "АгроПром Х - Цифровая пл
     Container(данные, "Хранилища данных", "ClickHouse, MiniO", "Обеспечивают хранение данных")
 }
 
-System(CentralServer, "Центральный сервер", "Управлеие животноводством")
-System(EdgeFarm, "edge устройство", "Мониторинг и обеспечение автоматического обслуживания домашнего скота")
+Boundary(farm,"Ферма",""){
+    System(CentralServer, "Центральный сервер", "Управление животноводством")
+    System_Ext(foodDevices, "Кормушки", "")
+    System_Ext(cvDevices, "Камеры", "")
+    System_Ext(waterFilterDevice, "Фильтр воды", "")
+}
+
+System_Ext(mobileOperator, "Оператор мобильной связи", "Дополнительный канал оповещения оператора фермы")
 
 ' === Взаимосвязи ===
 Rel(CentralServer, платформа, "Использует")
-Rel(EdgeFarm, CentralServer, "Использует")
-Rel(оператор, EdgeFarm, "Использует")
+Rel(оператор, CentralServer, "Использует")
+Rel(CentralServer, foodDevices, "Использует")
+Rel(CentralServer, cvDevices, "Использует")
+Rel(CentralServer, waterFilterDevice, "Использует")
+Rel(CentralServer, mobileOperator, "Использует")
 Rel(kafka, данные, "данные")
 
 @enduml
